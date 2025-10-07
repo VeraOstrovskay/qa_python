@@ -112,7 +112,21 @@ class TestBooksCollector:
 
         assert collector.get_books_with_specific_genre(genre) == []
 
-        
+    # тестируем получение словаря books_genre
+    def test_get_books_genre_three_books_added_books_in_glossary(self, collector):
+        books = [
+            ['Пикник на обочине', 'Фантастика'],
+            ['Трудно быть богом', 'Фантастика'],
+        ]
+        for i in books:
+            collector.add_new_book(i[0])
+            collector.set_book_genre(i[0], i[1])
+
+        assert collector.get_books_genre() == {'Пикник на обочине': 'Фантастика',
+                                             'Трудно быть богом': 'Фантастика',
+                                            }
+
+    
 
 
         
