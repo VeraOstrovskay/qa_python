@@ -126,7 +126,22 @@ class TestBooksCollector:
                                              'Трудно быть богом': 'Фантастика',
                                             }
 
-    
+    # тестируем возврат книг подходящих детям
+    def test_get_books_for_children_shows_only_children_books(self, collector):
+        books = [
+            ['Пикник на обочине', 'Фантастика'],
+            ['Трудно быть богом', 'Фантастика'],
+            ['Царевна-лягушка', 'Мультфильмы'],
+            ['Оно', 'Ужасы'],
+            ['Убийство в спальном вагоне', 'Детектив']
+        ] 
+        for i in books:
+            collector.add_new_book(i[0])
+            collector.set_book_genre(i[0], i[1])
+
+        assert collector.get_books_for_children() == ['Пикник на обочине', 'Трудно быть богом', 'Царевна-лягушка']
+        
+         
 
 
         
