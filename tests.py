@@ -80,6 +80,38 @@ class TestBooksCollector:
         collector.set_book_genre(book, genre)
 
         assert collector.get_book_genre(book) == 'Фантастика'
+
+    #  тестируем вывод списка книг с определённым жанром, валидные данные
+    def test_get_books_with_specific_genre_valid_genre_books_shows(self, collector):
+        books = [
+            ['Пикник на обочине', 'Фантастика'],
+            ['Трудно быть богом', 'Фантастика'],
+            ['Оно', 'Ужасы']
+        ]
+        for i in books:
+            collector.add_new_book(i[0])
+            collector.set_book_genre(i[0], i[1])
+
+        assert collector.get_books_with_specific_genre('Фантастика') == ['Пикник на обочине', 'Трудно быть богом']
+
+    #  тестируем вывод списка книг с определённым жанром, невалидные данные
+    @pytest.mark.parametrize('genre', [
+        ('Сказки'),           # Жанр не существует
+        ('Комедии'),          # Книг жанра нет в коллекции
+        ('')                  # Жанр не указан
+    ])
+    def test_get_books_with_specific_genre_not_valid_genre_(self, collector, genre):
+        books = [
+            ['Пикник на обочине', 'Фантастика'],
+            ['Трудно быть богом', 'Фантастика'],
+            ['Оно', 'Ужасы']
+        ]
+        for i in books:
+            collector.add_new_book(i[0])
+            collector.set_book_genre(i[0], i[1])
+
+        assert collector.get_books_with_specific_genre(genre) == []
+
         
 
 
