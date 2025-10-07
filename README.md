@@ -1,1 +1,14 @@
 # qa_python
+1. Сделала ветку develop
+2. Создала папку .gitignore
+3. Создала папку conftest.py и добавила туда фикстуру для создания объекта коллекции
+4. Проверки на метод __init__ (test_init_books_genre_no_data_empty, def test_init_favorites_no_data_empty)
+5. Проверки метода add_new_book (def test_add_new_book_valid_name_and_book_add, def test_add_new_book_not_valid_name_and_book_not_add)
+6. Проверки метода set_book_genre (def test_set_book_genre_valid_genre_book_added, def test_set_book_genre_not_valid_genre_book_not_added)
+7. Проверка метода get_book_genre: def test_get_book_genre_one_book_genre_getted
+8. Проверки метода get_books_with_specific_genre (def test_get_books_with_specific_genre_valid_genre_books_shows, def test_get_books_with_specific_genre_not_valid_genre)
+9. Проверка метода get_books_for_children: def test_get_books_for_children_shows_only_children_books
+10. Проверка метода add_book_in_favorites: def test_add_book_in_favorites_three_books_and_book_added
+11. Проверка метода delete_book_from_favorites : def test_delete_book_from_favorites_two_books_added_one_deleted_one_book_left
+12. Проверка метода get_list_of_favorites_books : def test_get_list_of_favorites_books_two_books_added_favorites_books_returned
+
