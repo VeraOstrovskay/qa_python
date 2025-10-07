@@ -140,8 +140,24 @@ class TestBooksCollector:
             collector.set_book_genre(i[0], i[1])
 
         assert collector.get_books_for_children() == ['Пикник на обочине', 'Трудно быть богом', 'Царевна-лягушка']
+
+     # тестируем добавление книги в Избранное
+    def test_add_book_in_favorites_three_books_and_book_added(self, collector):
+        books = [
+            ['Пикник на обочине', 'Фантастика'],
+            ['Трудно быть богом', 'Фантастика'],
+            ['Царевна-лягушка', 'Мультфильмы'],
+            ['Оно', 'Ужасы'],
+            ['Убийство в спальном вагоне', 'Детектив']
+        ] 
+        for i in books:
+            collector.add_new_book(i[0])
+            collector.set_book_genre(i[0], i[1])
+        collector.add_book_in_favorites('Трудно быть богом')
+        collector.add_book_in_favorites('Пикник на обочине')
+        assert collector.favorites == ['Трудно быть богом', 'Пикник на обочине']
         
-         
+            
 
 
         
