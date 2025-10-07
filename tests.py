@@ -156,8 +156,25 @@ class TestBooksCollector:
         collector.add_book_in_favorites('Трудно быть богом')
         collector.add_book_in_favorites('Пикник на обочине')
         assert collector.favorites == ['Трудно быть богом', 'Пикник на обочине']
+
+    # тестируем удаление книги из избранного
+    def test_delete_book_from_favorites_two_books_added_one_deleted_one_book_left(self, collector):
+        books = [
+            ['Пикник на обочине', 'Фантастика'],
+            ['Трудно быть богом', 'Фантастика'],
+            ['Царевна-лягушка', 'Мультфильмы'],
+            ['Оно', 'Ужасы'],
+            ['Убийство в спальном вагоне', 'Детектив']
+        ] 
+        for i in books:
+            collector.add_new_book(i[0])
+            collector.set_book_genre(i[0], i[1])
+        collector.add_book_in_favorites('Трудно быть богом')
+        collector.add_book_in_favorites('Царевна-лягушка')
+        collector.delete_book_from_favorites('Трудно быть богом')
+        assert collector.favorites == ['Царевна-лягушка']
         
-            
+                
 
 
         
