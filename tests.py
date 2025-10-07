@@ -52,5 +52,28 @@ class TestBooksCollector:
         collector.add_new_book('Пикник на обочине')
 
         assert collector.books_genre == {'Пикник на обочине' : ''}
-        
+
+    # тестируем установку жанра с валидными данными, жанр добавляется
+    def test_set_book_genre_valid_genre_book_added(self, collector):
+        book, genre = ('Пикник на обочине', 'Фантастика')
+        collector.add_new_book(book)
+        collector.set_book_genre(book, genre)
+
+        assert collector.books_genre == {book: genre}
+
+    # тестируем установку жанра с невалидными данными, жанр не добавляется
+    @pytest.mark.parametrize('name, genre', [
+        ('Маша и медведь', 'Сказки'), # Жанр не существует
+        ('Шрек', 'Мультфильмы'),       # Книга не существует
+        ('', 'Детективы')              # Название книги не указано
+    ])
+    def test_set_book_genre_not_valid_genre_book_not_added(self, collector, name, genre):
+        collector.add_new_book('Маша и медведь')
+        collector.set_book_genre(name, genre)
+
+        assert collector.books_genre == {'Маша и медведь': ''}
+         
+
+
+
         
