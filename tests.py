@@ -34,6 +34,23 @@ class TestBooksCollector:
     def test_init_favorites_no_data_empty(self, collector):
 
         assert collector.favorites == []
-        
 
+    # тестируем добавление книги с валидным названием
+    def test_add_new_book_valid_name_and_book_add(self, collector):
+        collector.add_new_book('Пикник на обочине')
+ 
+        assert collector.books_genre  == {'Пикник на обочине':''}
+ 
+    # тестируем добавление книг с невалидными данными
+    @pytest.mark.parametrize("name, expected_count", [
+            ('Пикник на обочине', 1),  # Проверка при добавлении книги, которая уже есть в коллекции
+            ('', 1),        # Проверка при пустом названии книги
+            ('Маргаритка' * 5, 1) # Проверка при названии книги больше 40 символов длинной
+        ])
+    def test_add_new_book_not_valid_name_and_book_not_add(self, collector, name, expected_count ):
+        collector.add_new_book(name)
+        collector.add_new_book('Пикник на обочине')
+
+        assert collector.books_genre == {'Пикник на обочине' : ''}
+        
         
